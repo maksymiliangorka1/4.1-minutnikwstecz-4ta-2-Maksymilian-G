@@ -1,0 +1,139 @@
+Task: Complete the Pomodoro timer in accordance with all requirements
+You are working on an existing repository of the Pomodoro Timer application, written in C# using Avalonia UI. Your goal is to bring the project to a state where all requirements below are satisfied simultaneously.
+
+1. Working principles — most important
+First analyze the repository, files MainWindow.axaml, MainWindow.axaml.cs, README.md, project configuration and Git history.
+Do not rebuild the application from scratch. Keep the existing appearance, naming and working timer logic, unless a specific fix is necessary.
+Before each change, explain what you intend to change, why, and in which files.
+Show changes in small, readable fragments. Do not modify multiple independent things at once.
+Make a separate commit after each request. Do not combine several requirements into one commit.
+Do not claim that something works, has been tested, committed, or pushed if you haven't actually checked or done it.
+Do not delete or overwrite my uncommitted changes. Check git status first.
+Do not make up experiment results, model data, token counts, or sources.
+If an action requires my decision, manual work, or access you don't have, stop and give concrete instructions.
+
+2. Agent change review principle
+Every change must be read before being accepted.
+
+Prepare the change as a small, separate stage:
+Describe the goal and specified files.
+Show a diff or the exact snippet before and after the change.
+Explain how the modified code works.
+Indicate potential side effects.
+Wait for my acceptance before moving to the next independent change.
+For larger changes, allow about 10 minutes to read and understand them.
+
+Do not execute all stages automatically without my participation.
+
+3. History of completed cycles — manual change
+This part is mandatory and must have a separate commit with the exact description:
+wlasna reka: historia cykli
+
+Do not make this change for me. Prepare instructions that will allow me to write and understand the code myself. I may ask you to review my implementation, but do not replace my own contribution with a generated ready-made solution.
+
+Current code contains:
+_completedCycles field storing the count of completed cycles;
+Timer_Tick() method where the counter is incremented after break ends;
+CyclesDisplay control in MainWindow.axaml.
+
+My task is to independently:
+add a ListBox control named HistoryList in the appropriate place in the interface;
+add the field private readonly List<string> _history = new();;
+after incrementing _completedCycles, add an entry with the time and cycle number;
+update HistoryList.ItemsSource to display history;
+test the operation of the history.
+Check if the required namespaces are already present. Do not add duplicates.
+
+Help me place the list in the interface in a way that does not break the window layout. Do not accidentally change Grid.Row row numbers. Pay attention to window and card heights, list visibility, and readability of elements.
+
+The history must add an entry only after completing an entire cycle, in accordance with the existing program logic. Timer reset should not delete history without an explicit requirement.
+
+After my implementation, check the code and help me perform a test. Only when I independently introduce the change, I will prepare a separate commit wlasna reka: historia cykli.
+
+4. Remaining application requirements
+Analyze the project and determine what specific seven principles are described in the lesson material. Do not guess their content. If they cannot be found in the repository or provided materials, ask me for the missing list.
+
+Then check each principle separately and develop a plan of changes. For each principle:
+determine the initial state;
+indicate files and specific code locations;
+explain the proposed fix;
+show a diff to read;
+wait for my acceptance;
+after acceptance, perform tests adequate to the change;
+prepare a separate commit with a description corresponding to the specific principle.
+Do not assume that every principle requires a code change. If the project already fulfills it, present proof and propose how to document verification without an unnecessary change.
+
+Do not combine unrelated changes. Check git status and commit history after each stage.
+
+5. README.md — model and token data
+In README.md add a section documenting the four data items required in the task:
+The number of tokens into which my first message to the agent written in Polish decomposes.
+The number of tokens into which the same message written in English decomposes.
+The context window of the model used.
+The maximum response length of this model.
+Include the measurement/check date and tool name with each entry.
+
+Important:
+Do not provide fabricated numbers.
+To measure tokens, use a real tokenizer suitable for the given model if available.
+Use exactly the same message content in both languages in terms of meaning. Save both versions in README or provide links to them so the result is reproducible.
+If it is not known which tokenizer is appropriate, note this and describe the tool used. Do not present an approximate result as an official model tokenizer result.
+Verify context window and maximum response length on a reliable documentation page regarding exactly the model used and its version.
+Place a direct link to the source next to both values.
+If a given value cannot be found in a reliable source, record the absence of the number in available documentation and describe where it was searched for.
+Record the actual date the measurement was made and the tool name.
+Do not assume that the name "Gemini 3.8 Flash High" is the official API model name. Check the exact model identifier displayed by the tool used. If you do not have access to model settings, ask me for the exact name. Do not substitute another model without informing me.
+
+6. README.md — decimal separator experiment
+Add a section describing a real test of the work duration field.
+
+I will perform two cases manually:
+I will type 25,5.
+I will type 25.5.
+After each case, I will record what the application actually did: whether it accepted the value, rejected it, changed the value, rounded it, displayed an error, or behaved differently.
+
+Prepare a table in README with columns:
+entered value;
+observed result;
+system version or regional settings if relevant;
+test date.
+Do not enter predicted results in advance as facts. Prepare empty fields to fill in, then ask me to perform both attempts. After receiving observations, help me complete the README.
+
+Do not change the behavior of the numeric field just to make the test result look better. Treat any potential fix as a separate requirement and separate commit, after agreement with me.
+
+7. Git, commits and publication
+Before starting check:
+git status;
+git log;
+current branch;
+remote repository configuration.
+Each independent request and each accepted change have a separate commit. Commit history should allow determining how many attempts each principle took.
+
+Do not execute git reset --hard, do not delete user changes, and do not use operations that overwrite history without my explicit consent.
+
+After completion:
+run available tests and compilation;
+describe what was actually tested;
+check git status and git log;
+ensure README contains measurement and experiment results;
+ensure cycle history was written by me and has the required commit;
+check if remote GitHub repository is configured.
+Push changes to GitHub only if you have access, know the correct repository, and will not overwrite other people's changes. If you cannot push, provide exact commands and explain what I must do manually.
+
+Do not claim that the task is completed until all requirements have been verified.
+
+8. Teacher form
+After publishing to GitHub, remind me to fill in the teacher form. The link to the form was not provided in this prompt, so ask me for it. Do not invent an address.
+
+9. How to start
+At the beginning, do not modify any files.
+
+Present:
+summary of repository state;
+list of seven principles if found, or request for missing materials;
+list of requirements and plan of separate commits;
+information missing for reliable token measurement;
+proposal of the first, smallest change to review.
+Then wait for my decision.
+
+Your goal is not only a working application, but also clean Git history, reliable documentation, and my actual understanding of introduced changes.

@@ -1,0 +1,149 @@
+Zadanie: Dokończ minutnik Pomodoro zgodnie ze wszystkimi wymaganiami
+Pracujesz na istniejącym repozytorium aplikacji Minutnik Pomodoro, napisanej w C# z wykorzystaniem Avalonia UI. Twoim celem jest doprowadzenie projektu do stanu, w którym wszystkie wymagania poniżej są spełnione jednocześnie.
+
+1. Zasady pracy — najważniejsze
+Najpierw przeanalizuj repozytorium, pliki MainWindow.axaml, MainWindow.axaml.cs, README.md, konfigurację projektu i historię Git.
+Nie przebudowuj aplikacji od zera. Zachowaj istniejący wygląd, nazewnictwo i działającą logikę minutnika, chyba że konkretna poprawka jest konieczna.
+Przed każdą zmianą wyjaśnij, co zamierzasz zmienić, dlaczego i w których plikach.
+Pokazuj zmiany w małych, czytelnych fragmentach. Nie modyfikuj wielu niezależnych rzeczy naraz.
+Po każdej prośbie wykonaj osobny commit. Nie łącz kilku wymagań w jeden commit.
+Nie twierdź, że coś działa, zostało przetestowane, zacommitowane lub wypchnięte, jeśli faktycznie tego nie sprawdziłeś lub nie wykonałeś.
+Nie usuwaj ani nie nadpisuj moich niezacommitowanych zmian. Najpierw sprawdź git status.
+Nie wymyślaj wyników eksperymentów, danych o modelu, liczby tokenów ani źródeł.
+Jeśli jakaś czynność wymaga mojej decyzji, ręcznej pracy lub dostępu, którego nie masz, zatrzymaj się i podaj konkretne instrukcje.
+2. Zasada czytania zmian agenta
+Każdą zmianę należy przeczytać przed jej zaakceptowaniem.
+
+Przygotuj zmianę jako mały, osobny etap:
+
+Opisz cel i wskazane pliki.
+Pokaż diff lub dokładny fragment przed i po zmianie.
+Wyjaśnij działanie zmodyfikowanego kodu.
+Wskaż potencjalne skutki uboczne.
+Poczekaj na moją akceptację przed przejściem do następnej niezależnej zmiany.
+Przy większych zmianach uwzględnij około 10 minut na ich przeczytanie i zrozumienie.
+
+Nie wykonuj wszystkich etapów automatycznie bez mojego udziału.
+
+3. Historia ukończonych cykli — zmiana własnoręczna
+Ta część jest obowiązkowa i musi mieć osobny commit o dokładnym opisie:
+
+wlasna reka: historia cykli
+
+Nie wykonuj tej zmiany samodzielnie za mnie. Przygotuj instrukcję, która pozwoli mi samodzielnie napisać i zrozumieć kod. Mogę poprosić Cię o sprawdzenie mojej implementacji, ale nie zastępuj mojego własnego wkładu wygenerowanym gotowym rozwiązaniem.
+
+Obecny kod zawiera:
+
+pole _completedCycles, przechowujące liczbę ukończonych cykli;
+metodę Timer_Tick(), w której licznik jest zwiększany po zakończeniu przerwy;
+kontrolkę CyclesDisplay w MainWindow.axaml.
+Moim zadaniem jest samodzielnie:
+
+dodać kontrolkę ListBox o nazwie HistoryList w odpowiednim miejscu interfejsu;
+dodać pole private readonly List<string> _history = new();;
+po zwiększeniu _completedCycles dodać wpis z godziną i numerem cyklu;
+zaktualizować HistoryList.ItemsSource, aby wyświetlić historię;
+przetestować działanie historii.
+Sprawdź, czy wymagane przestrzenie nazw są już obecne. Nie dodawaj duplikatów.
+
+Pomóż mi umieścić listę w interfejsie w sposób, który nie psuje układu okna. Nie zmieniaj przypadkowo numerów wierszy Grid.Row. Zwróć uwagę na wysokość okna i kart, widoczność listy oraz czytelność elementów.
+
+Historia ma dodawać wpis dopiero po ukończeniu całego cyklu, zgodnie z istniejącą logiką programu. Reset minutnika nie powinien bez wyraźnego wymagania usuwać historii.
+
+Po mojej implementacji sprawdź kod i pomóż mi wykonać test. Dopiero kiedy samodzielnie wprowadzę zmianę, przygotuję osobny commit wlasna reka: historia cykli.
+
+4. Pozostałe wymagania aplikacji
+Przeanalizuj projekt i ustal, jakie konkretne siedem zasad opisuje materiał lekcji. Nie zgaduj ich treści. Jeśli nie można ich znaleźć w repozytorium lub dostarczonych materiałach, poproś mnie o brakującą listę.
+
+Następnie sprawdź każdą zasadę oddzielnie i opracuj plan zmian. Dla każdej zasady:
+
+określ stan początkowy;
+wskaż pliki i konkretne miejsca kodu;
+wyjaśnij proponowaną poprawkę;
+pokaż diff do przeczytania;
+poczekaj na moją akceptację;
+po zaakceptowaniu wykonaj testy adekwatne do zmiany;
+przygotuj osobny commit z opisem odpowiadającym konkretnej zasadzie.
+Nie zakładaj, że każda zasada wymaga zmiany kodu. Jeśli projekt już ją spełnia, przedstaw dowody i zaproponuj, jak udokumentować weryfikację bez zbędnej zmiany.
+
+Nie łącz zmian niezwiązanych ze sobą. Po każdym etapie sprawdź git status i historię commitów.
+
+5. README.md — dane o tokenach i modelu
+W README.md dodaj sekcję dokumentującą cztery dane wymagane w zadaniu:
+
+Liczbę tokenów, na które rozpada się moja pierwsza wiadomość do agenta napisana po polsku.
+Liczbę tokenów, na które rozpada się ta sama wiadomość napisana po angielsku.
+Okno kontekstu używanego modelu.
+Maksymalną długość odpowiedzi tego modelu.
+Przy każdym wpisie uwzględnij datę pomiaru lub sprawdzenia i nazwę narzędzia.
+
+Ważne:
+
+Nie podawaj zmyślonych liczb.
+Do pomiaru tokenów użyj rzeczywistego tokenizera odpowiedniego dla danego modelu, jeśli jest dostępny.
+Użyj dokładnie tej samej treści wiadomości w obu językach pod względem znaczenia. Zapisz obie wersje w README lub podaj odnośniki do nich, aby wynik był odtwarzalny.
+Jeśli nie wiadomo, jaki tokenizer jest właściwy, zaznacz to i opisz użyte narzędzie. Nie przedstawiaj wyniku przybliżonego jako oficjalnego wyniku tokenizera modelu.
+Okno kontekstu i maksymalną długość odpowiedzi zweryfikuj na wiarygodnej stronie dokumentacji dotyczącej dokładnie używanego modelu i jego wersji.
+Przy obu wartościach umieść bezpośredni link do źródła.
+Jeśli danej wartości nie można znaleźć w wiarygodnym źródle, zapisz brak liczby w dostępnej dokumentacji i opisz, gdzie jej szukano.
+Zapisz rzeczywistą datę wykonania pomiaru oraz nazwę narzędzia.
+Nie zakładaj, że nazwa „Gemini 3.8 Flash High” jest oficjalną nazwą modelu API. Sprawdź dokładny identyfikator modelu wyświetlany przez używane narzędzie. Jeśli nie masz dostępu do ustawień modelu, poproś mnie o dokładną nazwę. Nie zastępuj jej innym modelem bez poinformowania mnie.
+
+6. README.md — eksperyment z separatorem dziesiętnym
+Dodaj sekcję opisującą rzeczywisty test pola długości czasu pracy.
+
+Wykonam ręcznie dwa przypadki:
+
+Wpiszę 25,5.
+Wpiszę 25.5.
+Po każdym przypadku zapiszę, co faktycznie zrobiła aplikacja: czy przyjęła wartość, odrzuciła ją, zmieniła wartość, zaokrągliła ją, wyświetliła błąd lub zachowała się inaczej.
+
+Przygotuj w README tabelę z kolumnami:
+
+wpisana wartość;
+zaobserwowany wynik;
+wersja systemu lub ustawienia regionalne, jeśli mają znaczenie;
+data testu.
+Nie wpisuj z góry przewidywanych wyników jako faktów. Przygotuj puste pola do uzupełnienia, a następnie poproś mnie o wykonanie obu prób. Po otrzymaniu obserwacji pomóż mi uzupełnić README.
+
+Nie zmieniaj zachowania pola liczbowego tylko po to, żeby wynik testu wyglądał lepiej. Ewentualną poprawkę potraktuj jako osobne wymaganie i osobny commit, po uzgodnieniu ze mną.
+
+7. Git, commity i publikacja
+Przed rozpoczęciem sprawdź:
+
+git status;
+git log;
+aktualną gałąź;
+konfigurację zdalnego repozytorium.
+Każda niezależna prośba i każda zaakceptowana zmiana mają osobny commit. Historia commitów powinna pozwalać ustalić, ile podejść zajęła każda zasada.
+
+Nie wykonuj git reset --hard, nie usuwaj zmian użytkownika i nie stosuj operacji nadpisujących historię bez mojej wyraźnej zgody.
+
+Po zakończeniu:
+
+uruchom dostępne testy i kompilację;
+opisz, co rzeczywiście zostało sprawdzone;
+sprawdź git status i git log;
+upewnij się, że README zawiera wyniki pomiarów i eksperymentu;
+upewnij się, że historia cykli została napisana przeze mnie i ma wymagany commit;
+sprawdź, czy zdalne repozytorium GitHub jest skonfigurowane.
+Wypchnij zmiany na GitHub tylko wtedy, gdy masz dostęp, znasz właściwe repozytorium i nie nadpiszesz cudzych zmian. Jeśli nie możesz wykonać push, podaj dokładne polecenia i wyjaśnij, co muszę zrobić ręcznie.
+
+Nie twierdź, że zadanie zostało ukończone, dopóki wszystkie wymagania nie zostaną zweryfikowane.
+
+8. Formularz dla nauczyciela
+Po publikacji na GitHubie przypomnij mi o wypełnieniu formularza dla nauczyciela. Link do formularza nie został podany w tym poleceniu, więc poproś mnie o niego. Nie wymyślaj adresu.
+
+9. Jak rozpocząć
+Na początku nie modyfikuj żadnych plików.
+
+Przedstaw:
+
+podsumowanie stanu repozytorium;
+listę siedmiu zasad, jeśli udało się je odnaleźć, lub pytanie o brakujące materiały;
+listę wymagań i plan osobnych commitów;
+informacje, których brakuje do rzetelnego pomiaru tokenów;
+propozycję pierwszej, najmniejszej zmiany do przejrzenia.
+Następnie poczekaj na moją decyzję.
+
+Twoim celem jest nie tylko działająca aplikacja, ale również czytelna historia Git, rzetelna dokumentacja i moje rzeczywiste zrozumienie wprowadzanych zmia

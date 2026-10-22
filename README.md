@@ -39,7 +39,7 @@ Rzeczywisty test pola długości czasu pracy (`WorkDurationInput` – kontrolka 
 
 | Wpisana wartość | Zaobserwowany wynik | Wersja systemu / Ustawienia regionalne | Data testu |
 | :--- | :--- | :--- | :--- |
-| `25,5` | *(oczekiwanie na wykonanie próby)* | Windows (ustawienia regionalne: polskie) | 2026-10-22 |
-| `25.5` | *(oczekiwanie na wykonanie próby)* | Windows (ustawienia regionalne: polskie) | 2026-10-22 |
+| `25,5` | Wartość przyjęta poprawnie (przecinek jest standardowym separatorem dziesiętnym w kulturze `pl-PL`). Z uwagi na `FormatString="0"` kontrolka zaokrągla wyświetlaną wartość do `26`, a w logice minutnika przypisuje czas pracy 25 minut. | Windows 11 (pl-PL, separator `,`) | 2026-10-22 |
+| `25.5` | Wartość odrzucona (kropka nie jest separatorem dziesiętnym w kulturze `pl-PL`, parsowanie `decimal.TryParse` kończy się błędem). Kontrolka odrzuca wpis i automatycznie przywraca poprzednią poprawną wartość `25`. | Windows 11 (pl-PL, separator `,`) | 2026-10-22 |
 
 ---

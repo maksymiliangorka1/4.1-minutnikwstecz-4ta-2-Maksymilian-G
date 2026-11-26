@@ -46,26 +46,42 @@ Rzeczywisty test pola długości czasu pracy (`WorkDurationInput` – kontrolka 
 
 ## Rozbiór promptu z pokazu
 
-> **Brak oryginalnej treści promptu z pokazu w repozytorium (`[DO UZUPEŁNIENIA PRZEZ UCZNIA]`):**
-> Przeszukano wszystkie dostępne pliki w repozytorium (`README.md`, `docs/co-mial-robic.md`, `docs/wiadomosc_pl.txt`, `docs/wiadomosc_en.txt`, `okno/*`) oraz historię commitów (`264b27d`..`f52ac57`); nigdzie nie znaleziono oryginalnego promptu z pokazu. Znajdujące się w `docs/` pliki `wiadomosc_pl.txt` i `wiadomosc_en.txt` zawierają późniejszy prompt z Zadania 3.1 („Dokończ minutnik Pomodoro…”), a nie pierwotny prompt z pokazu dotyczący zbudowania aplikacji od zera.
->
-> **Do dokładnej analizy potrzebna jest oryginalna treść promptu z pokazu.** Poniżej nie przedstawiono własnej rekonstrukcji jako oryginału ani nie zgadywano liczb. Po wklejeniu oryginalnego promptu z pokazu należy zaklasyfikować każdą jego linię do jednej z trzech kategorii:
-> * **CO** – co ma powstać, jakie funkcje ma mieć program.
-> * **JAK** – w jakiej technologii ma być napisany, jakich bibliotek używa i gdzie mają znajdować się pliki.
-> * **PO CZYM POZNAĆ** – jakie warunki muszą być spełnione, aby uznać zadanie za zakończone.
+Poniżej znajduje się pełna treść promptu pokazowego dostarczonego z materiałów lekcji oraz klasyfikacja każdej linii merytorycznej do jednej z trzech kategorii:
 
-### Tabela analizy linia po linii (do uzupełnienia po wklejeniu promptu z pokazu)
+* **CO** – co ma powstać, jakie funkcje ma mieć program.
+* **JAK** – w jakiej technologii ma być napisany, jakich bibliotek używa i gdzie mają znajdować się pliki.
+* **PO CZYM POZNAĆ** – jakie warunki muszą być spełnione, aby uznać zadanie za zakończone.
 
-| Nr linii | Treść linii oryginalnego promptu z pokazu | Kategoria (`CO` / `JAK` / `PO CZYM POZNAĆ`) | Uzasadnienie |
-| :-: | :--- | :--- | :--- |
-| 1 | *[do uzupełnienia oryginalną linią 1 promptu z pokazu]* | *[CO / JAK / PO CZYM POZNAĆ]* | — |
+*(Uwaga porządkowa: tytuł „Zbuduj aplikację – Minutnik wstecz” oraz nagłówki sekcji „Functional requirements”, „Technology and project structure” i „Completion criteria” pełnią funkcję nagłówków strukturalnych, dlatego w zliczeniu uwzględniono 17 linii wymagań i poleceń.)*
+
+### Tabela analizy linia po linii
+
+| Nr | Treść linii promptu pokazowego | Kategoria | Uzasadnienie |
+| :-: | :--- | :---: | :--- |
+| 1 | `Utwórz aplikację desktopową Minutnik wstecz.` | **CO** | Określa rodzaj i nazwę tworzonego programu. |
+| 2 | `Program powinien umożliwiać uruchomienie minutnika pracy.` | **CO** | Funkcja uruchomienia odliczania pracy. |
+| 3 | `Domyślny czas pracy powinien wynosić 25 minut.` | **CO** | Domyślna wartość czasu fazy pracy. |
+| 4 | `Po zakończeniu czasu pracy program powinien automatycznie rozpocząć przerwę.` | **CO** | Zachowanie programu po zakończeniu odliczania pracy. |
+| 5 | `Program powinien umożliwiać zatrzymanie i wznowienie odliczania.` | **CO** | Funkcja pauzy i wznowienia odliczania. |
+| 6 | `Program powinien umożliwiać zresetowanie minutnika.` | **CO** | Funkcja resetu minutnika. |
+| 7 | `Program powinien wyświetlać aktualny czas pozostały do końca odliczania.` | **CO** | Wymaganie wyświetlania pozostałego czasu. |
+| 8 | `Program powinien pokazywać liczbę ukończonych cykli pracy.` | **CO** | Wymaganie wyświetlania licznika ukończonych cykli. |
+| 9 | `Użyj języka C#.` | **JAK** | Określa język programowania. |
+| 10 | `Wykorzystaj platformę .NET 10.` | **JAK** | Określa docelową wersję platformy .NET. |
+| 11 | `Do stworzenia interfejsu graficznego użyj biblioteki Avalonia UI.` | **JAK** | Określa bibliotekę interfejsu użytkownika. |
+| 12 | `Umieść kod okna głównego w plikach MainWindow.axaml oraz MainWindow.axaml.cs.` | **JAK** | Określa dokładne nazwy i położenie plików okna głównego. |
+| 13 | `Zachowaj uporządkowaną strukturę projektu.` | **JAK** | Wymaganie dotyczące organizacji plików projektu. |
+| 14 | `Aplikacja powinna uruchamiać się poprawnie.` | **PO CZYM POZNAĆ** | Warunek odbioru dotyczący uruchomienia aplikacji. |
+| 15 | `Wszystkie opisane funkcje powinny działać.` | **PO CZYM POZNAĆ** | Warunek odbioru dotyczący działania funkcjonalności. |
+| 16 | `Interfejs powinien wyświetlać aktualny stan minutnika.` | **PO CZYM POZNAĆ** | Warunek odbioru dotyczący widocznego stanu w UI. |
+| 17 | `Zadanie jest skończone, kiedy polecenie dotnet build przechodzi bez błędów.` | **PO CZYM POZNAĆ** | Jawne kryterium ukończenia zadania (kompilacja bez błędów). |
 
 ### Podsumowanie liczbowe
 
-* **Liczba linii CO:** *[do obliczenia po analizie oryginalnego promptu]*
-* **Liczba linii JAK:** *[do obliczenia po analizie oryginalnego promptu]*
-* **Liczba linii PO CZYM POZNAĆ:** *[do obliczenia po analizie oryginalnego promptu]*
-* **Wniosek:** *[do uzupełnienia jednym zdaniem wskazującym, którego rodzaju linii jest najmniej na podstawie powyższych liczb]*
+* **Liczba linii CO:** **8** (linie 1–8)
+* **Liczba linii JAK:** **5** (linie 9–13)
+* **Liczba linii PO CZYM POZNAĆ:** **4** (linie 14–17)
+* **Wniosek:** Najmniej jest linii rodzaju **PO CZYM POZNAĆ** (4 linie, w porównaniu do 5 linii JAK oraz 8 linii CO).
 
 ---
 

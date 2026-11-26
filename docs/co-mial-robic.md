@@ -53,3 +53,19 @@ Dokument sporządzony na podstawie analizy działania i kodu istniejącej aplika
 4. **Modyfikacja długości faz w trakcie odliczania**: Zmiana wartości w polach `NumericUpDown` podczas aktywnego odliczania nie wpływa na bieżący czas fazy, lecz dopiero na kolejny cykl. Należy ustalić, czy pola te powinny być blokowane (IsEnabled=false) w trakcie biegu timera, czy też powinny dynamicznie przeliczać pozostały czas.
 5. **Długie przerwy (Long Break)**: W klasycznej technice Pomodoro co 4 cykle występuje dłuższa przerwa (np. 15–30 minut). W obecnej aplikacji każda przerwa ma tę samą długość. Do ustalenia pozostaje, czy taka funkcjonalność jest wymagana.
 
+---
+
+## Dopisek po porównaniu z siedmioma zasadami z lekcji
+
+> **Status:** **[DO UZUPEŁNIENIA PRZEZ UCZNIA]**
+> W plikach repozytorium (`README.md`, `docs/wiadomosc_pl.txt`, `docs/wiadomosc_en.txt`, kod źródłowy w `okno/`) ani w historii commitów na GitHubie nie znaleziono treści siedmiu pierwotnych zasad z lekcji. Zgodnie z zasadą rzetelności nie odtwarzano treści siedmiu zasad z pamięci ani nie zgadywano ich brzmienia. Po sprawdzeniu materiałów z lekcji uzupełnij poniższe cztery punkty i zapisz zmianę jako osobny commit.
+
+1. **Ile z siedmiu zasad udało się odtworzyć:** `[DO UZUPEŁNIENIA PRZEZ UCZNIA: np. X z 7]`
+2. **Które zasady udało się odtworzyć:**
+   - `[DO UZUPEŁNIENIA PRZEZ UCZNIA: wskaż konkretne zasady z listy 7 zasad z lekcji, które pokrywają się z punktami z sekcji A–C]`
+3. **Których zasad nie udało się odtworzyć:**
+   - `[DO UZUPEŁNIENIA PRZEZ UCZNIA: wskaż konkretne zasady z listy 7 zasad z lekcji, których nie uwzględniono w pierwszej wersji z pamięci]`
+4. **Co program robi w sytuacji, której żadna z siedmiu zasad nie opisywała:**
+   - `[DO UZUPEŁNIENIA PRZEZ UCZNIA po porównaniu z listą 7 zasad — kandydaci zaobserwowani w kodzie MainWindow.axaml.cs / MainWindow.axaml (do weryfikacji względem treści lekcji): np. zerowanie licznika _completedCycles przy naciśnięciu Reset (również w trakcie przerwy) przy jednoczesnym zachowaniu listy _history, brak dźwięku i powiadomień systemowych, zachowanie przy wpisaniu wartości ułamkowej w NumericUpDown, brak blokady zmiany długości faz w trakcie odliczania]`
+
+

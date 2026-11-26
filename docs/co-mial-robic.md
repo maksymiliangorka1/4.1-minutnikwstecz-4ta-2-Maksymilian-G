@@ -57,15 +57,23 @@ Dokument sporządzony na podstawie analizy działania i kodu istniejącej aplika
 
 ## Dopisek po porównaniu z siedmioma zasadami z lekcji
 
-> **Status:** **[DO UZUPEŁNIENIA PRZEZ UCZNIA]**
-> W plikach repozytorium (`README.md`, `docs/wiadomosc_pl.txt`, `docs/wiadomosc_en.txt`, kod źródłowy w `okno/`) ani w historii commitów na GitHubie nie znaleziono treści siedmiu pierwotnych zasad z lekcji. Zgodnie z zasadą rzetelności nie odtwarzano treści siedmiu zasad z pamięci ani nie zgadywano ich brzmienia. Po sprawdzeniu materiałów z lekcji uzupełnij poniższe cztery punkty i zapisz zmianę jako osobny commit.
+Porównanie wykonano względem siedmiu wymagań funkcjonalnych (7 zasad) z promptu pokazowego z lekcji:
 
-1. **Ile z siedmiu zasad udało się odtworzyć:** `[DO UZUPEŁNIENIA PRZEZ UCZNIA: np. X z 7]`
+1. **Ile z siedmiu zasad udało się odtworzyć:** **7 z 7** (wszystkie siedem wymagań funkcjonalnych zostało ujętych w sekcjach A i C pierwszej wersji opisu, z istotną różnicą interpretacyjną przy zasadzie 7).
 2. **Które zasady udało się odtworzyć:**
-   - `[DO UZUPEŁNIENIA PRZEZ UCZNIA: wskaż konkretne zasady z listy 7 zasad z lekcji, które pokrywają się z punktami z sekcji A–C]`
+   - **Zasada 1** (*„Program powinien umożliwiać uruchomienie minutnika pracy.”*) → sekcja A.1 oraz C.1.
+   - **Zasada 2** (*„Domyślny czas pracy powinien wynosić 25 minut.”*) → sekcja A.5.
+   - **Zasada 3** (*„Po zakończeniu czasu pracy program powinien automatycznie rozpocząć przerwę.”*) → sekcja A.7 oraz C.3.
+   - **Zasada 4** (*„Program powinien umożliwiać zatrzymanie i wznowienie odliczania.”*) → sekcja A.1, A.2 oraz C.1, C.2.
+   - **Zasada 5** (*„Program powinien umożliwiać zresetowanie minutnika.”*) → sekcja A.13 oraz C.5.
+   - **Zasada 6** (*„Program powinien wyświetlać aktualny czas pozostały do końca odliczania.”*) → sekcja A.3.
+   - **Zasada 7** (*„Program powinien pokazywać liczbę ukończonych cykli pracy.”*) → sekcja A.9 oraz C.4 *(uwaga: prompt mówił o „cyklach pracy”, natomiast aplikacja i sekcja A.9 naliczają ukończony cykl dopiero po zakończeniu przerwy)*.
 3. **Których zasad nie udało się odtworzyć:**
-   - `[DO UZUPEŁNIENIA PRZEZ UCZNIA: wskaż konkretne zasady z listy 7 zasad z lekcji, których nie uwzględniono w pierwszej wersji z pamięci]`
+   - **0 z 7** — żadna z siedmiu zasad nie została całkowicie pominięta w opisie A–C; jedynie przy zasadzie 7 opis odzwierciedlał faktyczne działanie kodu (zliczanie po przerwie) zamiast dosłownego sformułowania o ukończonych cyklach pracy.
 4. **Co program robi w sytuacji, której żadna z siedmiu zasad nie opisywała:**
-   - `[DO UZUPEŁNIENIA PRZEZ UCZNIA po porównaniu z listą 7 zasad — kandydaci zaobserwowani w kodzie MainWindow.axaml.cs / MainWindow.axaml (do weryfikacji względem treści lekcji): np. zerowanie licznika _completedCycles przy naciśnięciu Reset (również w trakcie przerwy) przy jednoczesnym zachowaniu listy _history, brak dźwięku i powiadomień systemowych, zachowanie przy wpisaniu wartości ułamkowej w NumericUpDown, brak blokady zmiany długości faz w trakcie odliczania]`
+   - **Długość przerwy i zakresy pól liczbowych:** ustawia domyślnie 5 minut przerwy (zakres 1–60) oraz zakres czasu pracy 1–180 minut i pozwala edytować oba czasy w `NumericUpDown` (wpis ułamkowy z przecinkiem zaokrągla wizualnie, a w logice ucina część ułamkową przez rzutowanie na `int`; wartość z kropką w kulturze `pl-PL` odrzuca).
+   - **Automatyczne przejście po przerwie:** po zakończeniu przerwy automatycznie uruchamia kolejną fazę pracy bez zatrzymywania timera.
+   - **Moment naliczenia cyklu i zachowanie Resetu w środku przerwy:** zwiększa `_completedCycles` dopiero po zakończeniu pełnej przerwy, a naciśnięcie „Reset” (także w trakcie przerwy) bezwarunkowo zeruje `_completedCycles = 0`, pozostawiając bez zmian listę `_history` (co zostało szerzej opisane w `README.md`).
+   - **Elementy interfejsu i brakujące powiadomienia:** wyświetla pasek postępu (`PhaseProgressBar`), etykietę i kropkę trybu ze zmianą palety barw (czerwień/róż dla pracy, zieleń dla przerwy), komunikaty tekstowe na dole okna oraz listę historii cykli (`HistoryList`, dodaną ręcznie w Zadaniu 3.1); nie odtwarza dźwięku, nie wysyła powiadomień systemowych, nie zapisuje danych na dysk i nie obsługuje długich przerw.
 
 

@@ -7,6 +7,8 @@
 
 ### Podsumowanie sprawdzalności (5 zdań z sekcji `C. Po czym poznam`)
 
+Spośród pięciu zdań „Kiedy ..., to ...” **2 z 5** (zdania 1 i 2) można sprawdzić od razu po uruchomieniu programu, natomiast **3 z 5** (zdania 3, 4 oraz pełny zakres zdania 5) nie można sprawdzić od razu, ponieważ wymagają odczekania końca fazy pracy lub całej przerwy (domyślnie 25–30 minut, a po ręcznym skróceniu ok. 1–2 minut) oraz doprowadzenia aplikacji do trybu przerwy i niezerowego licznika cykli (samo uruchomienie i ręczne kliknięcie w oknie pozostaje w tej sesji oznaczone jako **do sprawdzenia**).
+
 1. **Ile z pięciu zdań można sprawdzić bezpośrednio przez samo uruchomienie programu (w stanie domyślnym, bez czekania na pełny cykl lub dodatkowych kroków):** **2 z 5** (oraz podstawowe zatrzymanie czasu w zdaniu 5).
 2. **Które zdania można sprawdzić bezpośrednio:**
    - **Zdanie 1:** „Kiedy kliknę przycisk „Start”, to rozpocznie się odliczanie czasu, a treść przycisku zmieni się na „Pauza”.”
